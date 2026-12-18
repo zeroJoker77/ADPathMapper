@@ -1,6 +1,7 @@
 AD Attack Path Mapper
 
 Tooling and methodology for identifying attack paths in Active Directory environments — surfacing privilege-escalation chains and misconfigurations that lead from a low-privileged foothold to Domain Admin, in authorized lab and assessment environments.
+Originally built in 2020 during penetration testing engagements; refactored and open-sourced in 2026.
 
 ## Overview
 
