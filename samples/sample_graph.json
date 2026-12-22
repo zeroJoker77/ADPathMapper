@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    {"id": "S-1", "name": "alex@corp.local", "type": "User",
+     "properties": {"enabled": true, "description": "Synthetic demonstration user"}},
+    {"id": "S-2", "name": "IT Support", "type": "Group",
+     "properties": {"samaccountname": "IT Support"}},
+    {"id": "S-3", "name": "WS-014.corp.local", "type": "Computer",
+     "properties": {"operatingsystem": "Windows 11"}},
+    {"id": "S-4", "name": "t0admin@corp.local", "type": "User",
+     "properties": {"enabled": true, "description": "Synthetic privileged user"}},
+    {"id": "S-5", "name": "Domain Admins", "type": "Group",
+     "properties": {}},
+    {"id": "S-6", "name": "DC01.corp.local", "type": "Computer",
+     "properties": {"operatingsystem": "Windows Server 2022"}},
+    {"id": "S-7", "name": "corp.local", "type": "Domain",
+     "properties": {"functionallevel": "2016"}}
+  ],
+  "edges": [
+    {"id": "e1", "source": "S-1", "target": "S-2", "type": "MemberOf", "properties": {}},
+    {"id": "e2", "source": "S-2", "target": "S-3", "type": "AdminTo", "properties": {}},
+    {"id": "e3", "source": "S-1", "target": "S-3", "type": "CanRDP", "properties": {}},
+    {"id": "e4", "source": "S-3", "target": "S-4", "type": "HasSession", "properties": {}},
+    {"id": "e5", "source": "S-4", "target": "S-5", "type": "MemberOf", "properties": {}},
+    {"id": "e6", "source": "S-5", "target": "S-6", "type": "AdminTo", "properties": {}},
+    {"id": "e7", "source": "S-5", "target": "S-7", "type": "DCSync", "properties": {}}
+  ]
+}
