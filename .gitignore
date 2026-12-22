@@ -1,0 +1,25 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local configuration
+.env
+
+# Never commit real BloodHound / SharpHound exports - they are sensitive assessment data.
+/data/
+/exports/
+/uploads/
+*BloodHound*.zip
+*bloodhound*.zip
