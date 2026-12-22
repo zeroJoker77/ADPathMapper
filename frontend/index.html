@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADPathMapper</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <!-- Cytoscape.js is vendored (MIT) so the app works offline and without third-party CDNs. -->
+  <script src="/vendor/cytoscape.min.js" defer></script>
+  <script src="/graph.js" defer></script>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">ADPathMapper</div>
+    <div class="subtitle">Active Directory Attack Path Visualizer</div>
+  </div>
+  <div class="header-right"><span class="dot"></span> Local / Read-only</div>
+</header>
+<main>
+  <section class="toolbar">
+    <label class="upload">
+      <input id="file" type="file" accept=".json,.zip">
+      <span>＋ Import BloodHound JSON / ZIP</span>
+    </label>
+    <input id="search" type="search" placeholder="Search users, groups, computers..." aria-label="Search nodes" autocomplete="off">
+    <select id="typeFilter" aria-label="Filter by node type"><option value="">All node types</option></select>
+    <select id="layout" aria-label="Graph layout">
+      <option value="cose">Layout: Force-directed</option>
+      <option value="breadthfirst">Layout: Hierarchy</option>
+      <option value="concentric">Layout: Concentric</option>
+      <option value="circle">Layout: Circle</option>
+      <option value="grid">Layout: Grid</option>
+    </select>
+    <button id="fit" type="button">Fit graph</button>
+    <button id="clearPath" type="button" class="secondary">Clear highlight</button>
+  </section>
+  <section class="stats">
+    <div class="stat"><strong id="nodeCount">0</strong><span>Nodes</span></div>
+    <div class="stat"><strong id="edgeCount">0</strong><span>Relationships</span></div>
+    <div class="stat"><strong id="fileCount">0</strong><span>Input files</span></div>
+    <div class="stat status"><strong id="status">Waiting for import</strong><span>Status</span></div>
+  </section>
+  <section class="workspace">
+    <div class="graph-panel">
+      <div class="panel-heading"><span>Relationship graph</span><span class="muted">Select a node or edge to inspect it</span></div>
+      <div id="cy"></div>
+      <div id="empty" class="empty">
+        <div class="empty-icon">◎</div>
+        <h2>Import a BloodHound export</h2>
+        <p>Upload a JSON file or ZIP archive. The graph is built locally from the imported data.</p>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel-heading">Details</div>
+      <div id="details" class="details muted">Nothing selected.</div>
+      <hr>
+      <div class="panel-heading">Find relationship path</div>
+      <label for="source">Source (node ID or exact name)</label>
+      <input id="source" list="nodeNames" placeholder="Select a node or type a name / ID" autocomplete="off">
+      <label for="target">Target (node ID or exact name)</label>
+      <input id="target" list="nodeNames" placeholder="Select a node or type a name / ID" autocomplete="off">
+      <datalist id="nodeNames"></datalist>
+      <button id="findPath" type="button" class="full">Highlight paths</button>
+      <div id="pathResult" class="path-result muted">Choose source and target nodes.</div>
+      <hr>
+      <div class="panel-heading">Legend</div>
+      <div class="legend"><span class="key user"></span>User <span class="key group"></span>Group <span class="key computer"></span>Computer</div>
+      <div class="legend"><span class="key domain"></span>Domain <span class="key ou"></span>OU <span class="key gpo"></span>GPO <span class="key other"></span>Other</div>
+      <div class="notice">A displayed graph path is a relationship chain in the imported data, not confirmation that the chain is exploitable.</div>
+    </aside>
+  </section>
+  <section id="warnings" class="warnings" role="status"></section>
+  <footer>ADPathMapper · Imports files only · No LDAP, scanning, exploitation, or domain connection</footer>
+</main>
+<noscript><p style="text-align:center">ADPathMapper requires JavaScript.</p></noscript>
+</body>
+</html>
