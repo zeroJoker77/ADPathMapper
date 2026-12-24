@@ -14,6 +14,9 @@ It does not connect to Active Directory, perform LDAP enumeration, scan hosts, e
 - Path search between two nodes (by ID **or exact name**), shortest paths first, with per-path isolation.
 - Local FastAPI backend, no database. Cytoscape.js is vendored, so the UI works fully offline.
 
+## Screenshot
+
+![ADPathMapper screenshot](screenshot.png)
 ## Project structure
 
 ```
