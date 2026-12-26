@@ -1,7 +1,7 @@
 # ADPathMapper
 
 A lightweight, local, **read-only** Active Directory graph visualizer.
-
+> Originally built in 2021; substantially rebuilt in 2026.
 **Scope:** import exported data → parse entities and relationships → build a directed graph → visualize it and highlight relationship paths.
 
 It does not connect to Active Directory, perform LDAP enumeration, scan hosts, exploit systems, execute payloads, or provide C2 functionality. It only reads files you give it.
